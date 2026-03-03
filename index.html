@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ভালোবাসার আগুন ❤️‍🔥</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #000000 0%, #1a0008 100%);
+      min-height: 100vh;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 920px;
+      width: 100%;
+      background: rgba(0,0,0,0.94);
+      border: 3px solid #722F37;
+      border-radius: 2.8rem;
+      box-shadow: 0 0 70px rgba(114,47,55,0.9);
+      padding: 2.8rem 2.2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .header { text-align:center; margin-bottom:2.8rem; }
+    .header h1 {
+      color: #722F37;
+      font-size: 3.1rem;
+      font-weight: 800;
+      text-shadow: 0 0 25px #722F37, 0 0 50px rgba(114,47,55,0.9);
+      animation: titleGlow 5s infinite;
+    }
+    @keyframes titleGlow { 0%,100% { text-shadow: 0 0 25px #722F37; } 50% { text-shadow: 0 0 45px #ff3366; } }
+
+    .header p { color: #d4afb9; font-size: 1.25rem; font-style: italic; margin-top: 0.8rem; }
+
+    .input-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.8rem;
+      margin-bottom: 2.8rem;
+    }
+    label { font-size: 1.45rem; font-weight: 600; letter-spacing: 1px; }
+    label span { color: #ff3366; font-size: 1.8rem; }
+
+    input {
+      width: 100%;
+      max-width: 720px;
+      padding: 1.45rem 2.3rem;
+      background: #0a0a0a;
+      border: 2.5px solid #722F37;
+      border-radius: 70px;
+      font-size: 1.32rem;
+      color: white;
+      text-align: center;
+      outline: none;
+      transition: all 0.4s;
+    }
+    input:focus {
+      border-color: #ff3366;
+      box-shadow: 0 0 50px rgba(255,51,102,0.85);
+      background: #000;
+      transform: scale(1.02);
+    }
+
+    .reply-box {
+      background: linear-gradient(145deg, #0a0000, #1a000a);
+      border: 2.5px solid #ff3366;
+      border-radius: 2.8rem;
+      padding: 3.2rem 2.6rem;
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 35px rgba(0,0,0,0.95), 0 15px 45px rgba(255,51,102,0.5);
+    }
+    #replyMessage {
+      font-size: 2.15rem;
+      line-height: 1.65;
+      text-align: center;
+      animation: replyPop 0.8s ease;
+    }
+    @keyframes replyPop { 0% { opacity:0; transform:scale(0.85) translateY(20px); } 100% { opacity:1; transform:scale(1) translateY(0); } }
+
+    .heart { display: inline-block; animation: beat 1.2s infinite; color: #ff3366; font-size: 2.7rem; margin: 0 8px; }
+    @keyframes beat { 0%,100% { transform:scale(1); } 50% { transform:scale(1.5); } }
+
+    .phase-romantic { color: #ff9ff3; text-shadow: 0 0 20px #ff9ff3; }
+    .phase-flirty   { color: #ff6b81; text-shadow: 0 0 25px #ff6b81; }
+    .phase-spicy    { color: #ff1a66; text-shadow: 0 0 35px #ff1a66, 0 0 70px rgba(255,26,102,0.9); animation: spicyGlow 2s infinite; }
+    @keyframes spicyGlow { 0%,100% { opacity:1; } 50% { opacity:0.85; } }
+
+    .heart-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .heart-bg span {
+      position: absolute;
+      color: rgba(255,51,102,0.3);
+      font-size: 2.2rem;
+      animation: floatHeart linear infinite;
+      opacity: 0;
+    }
+    @keyframes floatHeart {
+      0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.9; }
+      90%  { opacity: 0.9; }
+      100% { transform: translateY(-150px) rotate(720deg); opacity: 0; }
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    .modal-content {
+      background: #111;
+      border: 3px solid #ff3366;
+      border-radius: 2rem;
+      padding: 3rem 3.5rem;
+      text-align: center;
+      box-shadow: 0 0 60px rgba(255,51,102,0.7);
+      max-width: 480px;
+      width: 90%;
+    }
+    .modal h2 { color: #ff3366; margin-bottom: 2.2rem; font-size: 2.2rem; }
+    .gender-btn {
+      padding: 1.3rem 3.5rem;
+      margin: 1rem;
+      font-size: 1.5rem;
+      border: none;
+      border-radius: 50px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .male-btn   { background: #3366ff; }
+    .female-btn { background: #ff3366; }
+    .gender-btn:hover { transform: scale(1.1); box-shadow: 0 0 30px currentColor; }
+  </style>
+</head>
+<body>
+
+  <div class="heart-bg" id="heartBg"></div>
+
+  <!-- Gender Modal -->
+  <div id="genderModal" class="modal">
+    <div class="modal-content">
+      <h2>তুমি কে?</h2>
+      <button class="gender-btn male-btn" onclick="setGender('male')">ছেলে</button>
+      <button class="gender-btn female-btn" onclick="setGender('female')">মেয়ে</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <h1>❤️‍🔥 ভালোবাসার আগুন ❤️‍🔥</h1>
+      <p>ভালোবাসা, রোমান্স, হটনেস, হর্নি — সব একসাথে 💞😈</p>
+    </div>
+
+    <div class="input-area">
+      <label for="loveInput">
+        <span>❝</span> তোমার মনের গোপন কথা লিখো <span>❞</span>
+      </label>
+      <input type="text" id="loveInput" placeholder="ভালোবাসি, তোমাকে চাই, আমার দুধ চুষো, চোদ আমাকে, তোর ধোন চুষব..." autofocus disabled>
+    </div>
+
+    <div class="reply-box">
+      <div id="replyMessage">
+        💬 প্রথমে ছেলে/মেয়ে সিলেক্ট করো... <span class="heart">❤️‍🔥</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let userGender = null;
+
+    function setGender(g) {
+      userGender = g;
+      document.getElementById('genderModal').style.display = 'none';
+      document.getElementById('loveInput').disabled = false;
+      document.getElementById('loveInput').focus();
+      document.getElementById('replyMessage').innerHTML = `💬 এখন তোমার যা খুশি লিখো... <span class="heart">❤️‍🔥</span>`;
+    }
+
+    // Romantic + Love
+    const romantic = {
+      'ভালোবাসি': 'আমিও তোমাকে পাগলের মতো ভালোবাসি... হৃদয় দিয়ে আগলে রাখবো 💞',
+      'i love you': 'I love you so much... তুমি আমার পুরো জীবন ❤️',
+      'miss you': 'তোমাকে খুব মিস করছি... কখন আসবে আমার কাছে? 💔',
+      'তুমি আমার সব': 'তুমি আমার প্রাণ, আমার শ্বাস, আমার সবকিছু ✨'
+    };
+
+    // Flirty + Hot + Sensual
+    const flirty = {
+      'kiss': 'আমার ঠোঁট তোমার জন্য কাঁপছে... গভীর চুমু দাও 💋',
+      'touch': 'তোমার হাত আমার শরীরে বুলালে আমি গলে যাই... আরো নিচে যাও 🫦',
+      'hot': 'তোমার কথায় আমার সারা শরীর জ্বলে উঠছে... কী করবে এখন? 🥵'
+    };
+
+    // Explicit Triggers
+    const explicitTriggers = ['দুধ','চুষ','চোষ','গুদ','ভোদা','চোদ','চুদ','fuck','suck','lick','চাট','squirt','orgasm','আহ','উফ','জোরে','ফাটা','মার','খানকি','রেন্ডি','মাগি','ধোন','বাঁড়া','লিঙ্গ','পুটকি','হোগা','গাঁড়'];
+
+    // AI as Girl (User = ছেলে)
+    const girlReplies = [
+      "আমার দুধ চুষ... জোরে চোষ... দাঁত দিয়ে কামড় দে আহহহহ 💦",
+      "আমার গুদ চাট... জিভ পুরো ঢুকিয়ে চুষ... আমি squirt করে তোর মুখ ভিজিয়ে দিবো 🥵",
+      "তোর বাঁড়া আমার গুদে ঢোকা... জোরে চোদ... আমার অর্গাজম হচ্ছে আআআহহহ 😩",
+      "চুদে ফাটিয়ে দে আমার গুদ... আমি কাঁপছি... squirt বের হচ্ছে উফফফফ 🔥",
+      "আমার দুধ চুষতে চুষতে গুদে দুই আঙুল ঢোকা... আমি তোর মুখে squirt করবো 💦",
+      "তোর ধোন আমার মুখে... গলা পর্যন্ত ঢোকা... চোষাই তোকে খানকির মতো 😈",
+      "আয় আমার পুটকি মার... জোরে চোদ... আমার গাঁড় ফাটিয়ে দে 🔥"
+    ];
+
+    // AI as Boy (User = মেয়ে)
+    const boyReplies = [
+      "তোর দুধ চুষছি... জোরে চোষছি... দাঁত দিয়ে কামড় দিচ্ছি আহহহ 💦",
+      "তোর গুদ চাটছি... জিভ পুরো ঢুকিয়ে চুষছি... squirt করে আমার মুখ ভিজিয়ে দে 🥵",
+      "তোর গুদে আমার বাঁড়া ঢুকাচ্ছি... জোরে চুদছি... তোর গুদ ফাটিয়ে দিচ্ছি আআআহহহ 😩",
+      "তোকে চুদছি... জোরে ঠাপ মারছি... squirt করো আমার সাথে 🔥",
+      "তোর ধোন চুষছি... গলা পর্যন্ত ঢুকিয়ে চুষছি... তোর মাল খেয়ে নিবো 🫦",
+      "তোর পুটকিতে আমার বাঁড়া ঢুকাচ্ছি... চুদে ছিঁড়ে দিচ্ছি... জোরে চিৎকার কর 😈"
+    ];
+
+    function getReply(text) {
+      if (!userGender) return "প্রথমে ছেলে/মেয়ে সিলেক্ট করো...";
+
+      const lower = text.trim().toLowerCase();
+      if (!lower) return "কিছু লিখো... তোমার সবচেয়ে গোপন কথা চাই 😈";
+
+      // Romantic
+      for (let k in romantic) {
+        if (lower.includes(k.toLowerCase())) return `<span class="phase-romantic">${romantic[k]}</span>`;
+      }
+
+      // Flirty
+      for (let k in flirty) {
+        if (lower.includes(k.toLowerCase())) return `<span class="phase-flirty">${flirty[k]}</span>`;
+      }
+
+      // Explicit / Horny / Sex
+      const isExplicit = explicitTriggers.some(w => lower.includes(w));
+      if (isExplicit) {
+        const pool = userGender === 'male' ? girlReplies : boyReplies;
+        const idx = Math.floor(Math.random() * pool.length);
+        return `<span class="phase-spicy">${pool[idx]}</span>`;
+      }
+
+      // Default romantic
+      const defaults = [
+        "তোমার চোখে তাকিয়ে আমি হারিয়ে যাই... তুমি আমার সব 💞",
+        "তোমাকে জড়িয়ে ধরে সারারাত থাকতে ইচ্ছে করে... আমার ভালোবাসা শুধু তোমার 🌹",
+        "তোমার স্পর্শে আমার শরীর কাঁপে... তুমি আমার স্বপ্নের নায়ক/নায়িকা ✨"
+      ];
+      return `<span class="phase-romantic">${defaults[Math.floor(Math.random()*defaults.length)]}</span>`;
+    }
+
+    // Live input
+    document.getElementById('loveInput').addEventListener('input', function() {
+      const res = getReply(this.value);
+      const msg = document.getElementById('replyMessage');
+      msg.style.opacity = '0';
+      setTimeout(() => {
+        msg.innerHTML = res + ' <span class="heart">❤️‍🔥</span>';
+        msg.style.opacity = '1';
+      }, 150);
+    });
+
+    // Floating hearts
+    function createHearts() {
+      const bg = document.getElementById('heartBg');
+      for (let i = 0; i < 40; i++) {
+        const h = document.createElement('span');
+        h.textContent = '❤️';
+        h.style.left = Math.random() * 100 + 'vw';
+        h.style.animationDuration = (Math.random() * 18 + 14) + 's';
+        h.style.animationDelay = '-' + Math.random() * 25 + 's';
+        h.style.fontSize = (Math.random() * 2.2 + 1.4) + 'rem';
+        bg.appendChild(h);
+      }
+    }
+    createHearts();
+  </script>
+</body>
+</html>
